@@ -6,7 +6,7 @@ window.Lummy = window.Lummy || {};
 Lummy.Pages = Lummy.Pages || {};
 
 (function () {
-  const { h, icon, PrimaryButton, TextField, showSnackBar } = Lummy.UI;
+  const { h, icon, pic, LOGO, PrimaryButton, TextField, showSnackBar } = Lummy.UI;
   const { providers, AuthRepository, errorMessage } = Lummy.Data;
 
   const AppBarCentered = () => h("header", { class: "appbar centered" }, h("span", { class: "appbar-title" }, "Lummy"));
@@ -40,7 +40,7 @@ Lummy.Pages = Lummy.Pages || {};
       h("div", { class: "scroll" },
         h("div", { class: "auth-body" },
           h("div", { class: "auth-inner" },
-            h("div", { class: "hero-circle" }, icon("shield")),
+            pic(LOGO, 112, "Lummy", "hero-logo"),
             h("h1", { class: "headline-large center m0", style: { marginTop: "16px" } }, "¡Bienvenido!"),
             h("p", { class: "body-medium center m0", style: { marginTop: "8px", color: "var(--gray700)" } }, "¡Aprendamos historia de Ayacucho juntos!"),
             h("div", { style: { height: "32px" } }),

@@ -7,7 +7,7 @@ window.Lummy = window.Lummy || {};
 Lummy.Pages = Lummy.Pages || {};
 
 (function () {
-  const { h, icon, PrimaryButton, Spinner, LinearProgress, showModalBottomSheet, avatarStyle } = Lummy.UI;
+  const { h, icon, pic, EMOJI, MASCOT, PrimaryButton, Spinner, LinearProgress, showModalBottomSheet, avatarStyle } = Lummy.UI;
   const { providers } = Lummy.Data;
 
   const loadingView = () => h("div", { class: "center-fill" }, Spinner());
@@ -31,9 +31,9 @@ Lummy.Pages = Lummy.Pages || {};
   }
 
   // ── DashboardPage ─────────────────────────────────────────────────────
-  function statCard(iconName, label, value, color) {
+  function statCard(emoji, label, value) {
     return h("div", { class: "stat-card" },
-      h("div", { class: "row" }, icon(iconName, { color }), h("span", { class: "label-small" }, label)),
+      h("div", { class: "row" }, pic(EMOJI(emoji), 22, ""), h("span", { class: "label-small" }, label)),
       h("div", { class: "headline-medium" }, value)
     );
   }
@@ -72,16 +72,16 @@ Lummy.Pages = Lummy.Pages || {};
             h("div", { style: { height: "32px" } }),
             h("div", { class: "pad-x" },
               h("div", { class: "stat-grid" },
-                statCard("local_fire_department", "Racha", `${profile.currentStreak} Días`, "var(--tertiary)"),
-                statCard("bolt", "Total XP", `${profile.xpTotal}`, "var(--primary)"),
-                statCard("task_alt", "Quests", `${profile.totalAnswered}`, "var(--secondary)"),
-                statCard("leaderboard", "Global", `#${profile.rankPosition}`, "var(--primary-container)")
+                statCard("fire", "Racha", `${profile.currentStreak} Días`),
+                statCard("bolt", "Total XP", `${profile.xpTotal}`),
+                statCard("check", "Quests", `${profile.totalAnswered}`),
+                statCard("trophy", "Global", `#${profile.rankPosition}`)
               )
             ),
             h("div", { style: { height: "32px" } }),
             h("div", { class: "pad-x" },
               h("div", { class: "tip-card" },
-                h("h3", null, "Tip del Día 💡"),
+                h("h3", { class: "row", style: { gap: "8px" } }, "Tip del Día", pic(EMOJI("bulb"), 28, "")),
                 h("p", null, "¿Sabías que repasar un tema 10 minutos después de aprenderlo ayuda a retener el 80% de la información? ¡Inténtalo con tu lección de hoy!")
               )
             ),
@@ -110,7 +110,7 @@ Lummy.Pages = Lummy.Pages || {};
                     h("p", { class: "label-large m0", style: { marginTop: "4px", color: "var(--gray700)" } },
                       profile.nextLevelXpMin > profile.currentLevelXpMin ? `Faltan ${missingXp} XP para Nivel ${profile.currentLevelId + 1}` : "¡Nivel Máximo Alcanzado!")
                   ),
-                  icon("insights", { size: 48, color: "var(--surface-container)" })
+                  pic(EMOJI("chart"), 48, "")
                 ),
                 h("div", { style: { height: "16px" } }),
                 LinearProgress(progress, { bar: "var(--orange)", track: "var(--surface-container-high)" }),
@@ -119,7 +119,7 @@ Lummy.Pages = Lummy.Pages || {};
             ),
             h("div", { style: { height: "48px" } }),
             h("div", { class: "pad-x" },
-              h("div", { class: "big-circle" }, icon("inventory_2")),
+              h("div", { class: "big-circle" }, pic(MASCOT, 240, "Zorrito de Lummy", "mascot")),
               h("div", { style: { height: "32px" } }),
               PrimaryButton({ text: "INICIAR RETO", backgroundColor: "var(--green-cta)", shadowColor: "var(--green-cta-shadow)", onPressed: () => Lummy.Router.push("/challenge") })
             )
@@ -130,9 +130,9 @@ Lummy.Pages = Lummy.Pages || {};
   };
 
   // ── ProfilePage ───────────────────────────────────────────────────────
-  function profileStat({ iconName, iconColor, iconBg, label, value, valueColor }) {
+  function profileStat({ emoji, iconBg, label, value, valueColor }) {
     return h("div", { class: "tile p-stat" },
-      h("div", { class: "icon-bubble", style: { background: iconBg, color: iconColor } }, icon(iconName)),
+      h("div", { class: "icon-bubble", style: { background: iconBg } }, pic(EMOJI(emoji), 28, "")),
       h("div", { style: { height: "12px" } }),
       h("span", { class: "label-small", style: { color: "var(--gray700)" } }, label),
       h("span", { class: "headline-small", style: { color: valueColor, fontWeight: "700" } }, value)
@@ -216,12 +216,12 @@ Lummy.Pages = Lummy.Pages || {};
             ),
             h("div", { style: { height: "24px" } }),
             h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px", width: "100%" } },
-              profileStat({ iconName: "local_fire_department", iconColor: "var(--tertiary)", iconBg: "rgba(143,29,0,0.1)", label: "Racha", value: `${profile.currentStreak} días`, valueColor: "var(--tertiary-container)" }),
-              profileStat({ iconName: "star", iconColor: "var(--primary)", iconBg: "rgba(0,45,214,0.1)", label: "Total XP", value: `${profile.xpTotal}`, valueColor: "var(--primary)" })
+              profileStat({ emoji: "fire", iconBg: "rgba(143,29,0,0.1)", label: "Racha", value: `${profile.currentStreak} días`, valueColor: "var(--tertiary-container)" }),
+              profileStat({ emoji: "glowing-star", iconBg: "rgba(0,45,214,0.1)", label: "Total XP", value: `${profile.xpTotal}`, valueColor: "var(--primary)" })
             ),
             h("div", { style: { height: "16px" } }),
             h("div", { class: "tile row", style: { width: "100%" } },
-              h("div", { style: { width: "64px", height: "64px", borderRadius: "16px", background: "rgba(144,253,59,0.2)", display: "grid", placeItems: "center", color: "var(--secondary)", flex: "none" } }, icon("military_tech", { size: 32 })),
+              h("div", { style: { width: "64px", height: "64px", borderRadius: "16px", background: "rgba(144,253,59,0.2)", display: "grid", placeItems: "center", color: "var(--secondary)", flex: "none" } }, pic(EMOJI("medal"), 40, "")),
               h("div", { style: { flex: "1", marginLeft: "16px" } },
                 h("div", { class: "label-small", style: { color: "var(--gray700)" } }, "Misiones Completadas"),
                 h("div", { class: "headline-medium" }, `${profile.totalAnswered}`)
@@ -230,7 +230,7 @@ Lummy.Pages = Lummy.Pages || {};
             ),
             h("div", { style: { height: "24px" } }),
             h("div", { class: "tile row", style: { width: "100%" } },
-              h("div", { class: "icon-bubble", style: { background: "rgba(0,45,214,0.1)", color: "var(--primary)" } }, icon("dark_mode")),
+              h("div", { class: "icon-bubble", style: { background: "rgba(0,45,214,0.1)" } }, pic(EMOJI("moon"), 28, "")),
               h("div", { style: { flex: "1", marginLeft: "16px" } },
                 h("div", { class: "label-large" }, "Modo Oscuro"),
                 h("div", { class: "label-small", style: { color: "var(--gray700)" } }, "Cambiar apariencia")

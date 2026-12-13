@@ -69,11 +69,11 @@ LummyMock.config.aiTransientFailureRate = 0.5  // simula fallos de la IA (reinte
 ```
 index.html
 css/styles.css
-assets/        fuentes Quicksand, ícono del zorrito
+assets/        fuentes Quicksand, logo y mascota de Lummy, emojis 3D
 js/core/       ui, estado, http, router, main_layout, íconos Material
 js/mock/       db, banco de preguntas, cliente IA, servidor
 js/features/   capa de datos + páginas (auth, dashboard, leaderboard, challenge_session)
 js/app.js      punto de entrada (equivale a main.dart)
 ```
 
-Créditos: íconos Material Icons (Apache 2.0) y fuente Quicksand (SIL OFL), incluidos localmente.
+Créditos: logo y mascota de Lummy (el zorrito) del repositorio original; imágenes 3D de [Fluent Emoji](https://github.com/microsoft/fluentui-emoji) de Microsoft (MIT); íconos Material Icons (Apache 2.0) y fuente Quicksand (SIL OFL), todo incluido localmente.

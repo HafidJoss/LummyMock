@@ -5,7 +5,7 @@
 window.Lummy = window.Lummy || {};
 
 (function () {
-  const { h, icon, PrimaryButton, showGeneralDialog, avatarStyle } = Lummy.UI;
+  const { h, icon, pic, EMOJI, LOGO, PrimaryButton, showGeneralDialog, avatarStyle } = Lummy.UI;
   const { providers } = Lummy.Data;
 
   const BRANCHES = [
@@ -20,7 +20,7 @@ window.Lummy = window.Lummy || {};
       barrierDismissible: true,
       build: (close) =>
         h("div", { class: "result-card" },
-          h("div", { class: "result-icon" }, icon("stars")),
+          h("div", { class: "result-icon" }, pic(LOGO, 72, "Lummy")),
           h("div", { style: { height: "24px" } }),
           h("div", { style: { fontSize: "28px", fontWeight: "700", color: "var(--primary)", textAlign: "center" } }, "¡Misión Completada!"),
           h("div", { style: { height: "16px" } }),
@@ -50,7 +50,7 @@ window.Lummy = window.Lummy || {};
       h("div", { class: "avatar-chip" }, avatar, lvl),
       h("span", { class: "appbar-title", style: { marginLeft: "12px" } }, "Lummy"),
       h("span", { class: "spacer" }),
-      h("div", { class: "streak-chip", title: "Racha" }, icon("local_fire_department"), streak)
+      h("div", { class: "streak-chip", title: "Racha" }, pic(EMOJI("fire"), 20, ""), streak)
     );
     function renderAppBar() {
       const p = providers.profile.valueOrNull;

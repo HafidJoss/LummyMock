@@ -5,7 +5,7 @@ window.Lummy = window.Lummy || {};
 Lummy.Pages = Lummy.Pages || {};
 
 (function () {
-  const { h, icon, PrimaryButton, Spinner, avatarStyle } = Lummy.UI;
+  const { h, icon, pic, EMOJI, PrimaryButton, Spinner, avatarStyle } = Lummy.UI;
   const { providers } = Lummy.Data;
 
   function podiumItem(player, rank, color, isWinner = false) {
@@ -16,7 +16,7 @@ Lummy.Pages = Lummy.Pages || {};
         h("span", { class: "podium-rank", style: { background: color, color: isWinner ? "var(--on-secondary-container)" : "#fff" } }, `${rank}`)
       ),
       h("div", { class: "podium-name", style: { color: isWinner ? "var(--primary)" : "var(--gray900)", fontSize: isWinner ? "18px" : "14px" } }, player.displayName),
-      h("div", { class: "podium-xp", style: { fontSize: isWinner ? "14px" : "12px" } }, icon("star"), `${player.xpTotal} XP`)
+      h("div", { class: "podium-xp", style: { fontSize: isWinner ? "14px" : "12px" } }, pic(EMOJI("star"), isWinner ? 18 : 16, ""), `${player.xpTotal} XP`)
     );
   }
 

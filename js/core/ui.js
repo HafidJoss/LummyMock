@@ -151,9 +151,23 @@ window.Lummy = window.Lummy || {};
     return wrap;
   }
 
+  /** Imagen decorativa (logo de Lummy o emoji 3D de assets/emoji) */
+  const EMOJI = (name) => `assets/emoji/${name}.png`;
+  const LOGO = "assets/images/lummy-logo.png";
+  const MASCOT = "assets/images/lummy-mascota.jpg";
+  function pic(src, size, alt = "", cls = "") {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt;
+    img.className = "pic" + (cls ? " " + cls : "");
+    img.draggable = false;
+    if (size) { img.width = size; img.height = size; }
+    return img;
+  }
+
   function avatarStyle(url) {
     return url ? { backgroundImage: `url("${url}")` } : {};
   }
 
-  Lummy.UI = { h, icon, PrimaryButton, Spinner, LinearProgress, showSnackBar, hideSnackBar, positionSnackBarHost, showGeneralDialog, showModalBottomSheet, TextField, avatarStyle };
+  Lummy.UI = { h, icon, PrimaryButton, Spinner, LinearProgress, showSnackBar, hideSnackBar, positionSnackBarHost, showGeneralDialog, showModalBottomSheet, TextField, avatarStyle, pic, EMOJI, LOGO, MASCOT };
 })();
